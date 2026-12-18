@@ -1,0 +1,1 @@
+工作區已有 `TKU-logo-3cm.png`，`main.tex` 會優先使用該檔案作為 Figure 1 與 Figure 2。若要替換，請將課程提供或已取得授權的校徽放在此資料夾並命名為 `tku_logo.jpg`；當根目錄 PNG 不存在時，主文件會讀取此 JPG。

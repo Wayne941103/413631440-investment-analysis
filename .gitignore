@@ -1,0 +1,20 @@
+# XeLaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+*.bbl
+*.blg
+*.lof
+*.lot
+*.fdb_latexmk
+*.run.xml
+*.bcf
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
