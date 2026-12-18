@@ -1,0 +1,332 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+
+% ===== XeLaTeX fonts and language =====
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{TeX Gyre Pagella}{\setmainfont{TeX Gyre Pagella}}{}
+\IfFontExistsTF{Microsoft JhengHei}{%
+  \setCJKmainfont[AutoFakeBold=2,AutoFakeSlant=0.2]{Microsoft JhengHei}%
+  \setCJKmonofont{Microsoft JhengHei}%
+}{%
+  \IfFontExistsTF{Noto Serif CJK TC}{%
+    \setCJKmainfont[AutoFakeBold=2,AutoFakeSlant=0.2]{Noto Serif CJK TC}%
+    \setCJKmonofont{Noto Serif CJK TC}%
+  }{%
+    \IfFontExistsTF{PMingLiU}{%
+      \setCJKmainfont[AutoFakeBold=2,AutoFakeSlant=0.2]{PMingLiU}%
+      \setCJKmonofont{PMingLiU}%
+    }{}%
+  }%
+}
+\linespread{1.15}
+
+% ===== Page layout and packages =====
+\usepackage[top=2.6cm,bottom=2.4cm,left=4.6cm,right=1.8cm,marginparwidth=3.2cm,marginparsep=0.25cm]{geometry}
+\usepackage{xcolor}
+\definecolor{mdpiblue}{RGB}{0,82,155}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{changepage}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=mdpiblue,urlcolor=mdpiblue,citecolor=mdpiblue}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=2em}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em}
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{目錄}
+\renewcommand{\refname}{參考文獻}
+
+% ===== Assignment and author information =====
+\newcommand{\SeatNumber}{056}
+\newcommand{\ClassName}{資管3C}
+\newcommand{\StudentID}{413631440}
+\newcommand{\PaperTitle}{投資分析}
+\newcommand{\AuthorOne}{鄭暐翰}
+\newcommand{\AuthorTwo}{陳聖元}
+\newcommand{\EmailOne}{abc304041103wayne@gmail.com}
+% 第二作者 Email 依使用者要求先留空。
+\newcommand{\EmailTwo}{}
+\newcommand{\Affiliation}{淡江大學資訊管理學系}
+
+% ===== MDPI-inspired running heads; no right-side line numbering =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 專業排版與設計期末報告}
+\fancyhead[R]{\small \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{15pt}
+\fancyfoot[L]{\scriptsize Version December 2026 submitted to Journal Not Specified}
+\fancyfoot[R]{\scriptsize https://doi.org/10.3390/0000000000}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \fancyhead[R]{\textcolor{mdpiblue}{\bfseries MDPI}}%
+  \renewcommand{\headrulewidth}{1.2pt}%
+  \fancyfoot[L]{\scriptsize Version December 2026 submitted to Journal Not Specified}%
+  \fancyfoot[R]{\scriptsize https://doi.org/10.3390/0000000000}%
+}
+
+% ===== Section, caption and code styles =====
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.55em}{}
+\titleformat{\subsection}{\normalsize\itshape}{\thesection.\arabic{subsection}.}{0.55em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.55em}{}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+% 行號僅供程式碼 listings 使用；本文未載入 lineno，也不啟用 PDF 頁邊行號。
+\lstdefinestyle{pythonstyle}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{black!4},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  stepnumber=1,
+  numbersep=8pt,
+  showstringspaces=false,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!25},
+  keywordstyle=\color{mdpiblue}\bfseries,
+  commentstyle=\color{green!45!black}\itshape,
+  stringstyle=\color{red!55!black},
+  tabsize=4,
+  columns=fullflexible,
+  captionpos=t
+}
+
+% Use a real logo when supplied; otherwise keep a compilation-safe placeholder.
+\newcommand{\TKULogoPlaceholder}{%
+  \IfFileExists{TKU-logo-3cm.png}{%
+    \includegraphics[width=0.26\linewidth]{TKU-logo-3cm.png}%
+  }{%
+    \IfFileExists{images/tku_logo.jpg}{%
+      \includegraphics[width=0.26\linewidth]{images/tku_logo.jpg}%
+    }{%
+      \fbox{\parbox[c][2.4cm][c]{0.68\textwidth}{\centering\large TKU Logo\par\small 請將校徽圖片存為\texttt{images/tku\_logo.jpg}}}%
+    }%
+  }%
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+\reversemarginpar
+\marginpar{\raggedright\footnotesize
+Received: 18 December 2026\\
+First Decision: ---\\
+Accepted: ---\\
+Published: ---\\[0.6em]
+\textcopyright\ 2026 by the authors.\\
+本作品採用 Creative Commons Attribution (CC BY) 授權。}
+
+\begin{flushright}\small 座號：\SeatNumber\quad 班級：\ClassName\quad 學號：\StudentID\end{flushright}
+\vspace{0.4em}
+{\itshape Article}\par
+\vspace{0.35em}
+{\LARGE\bfseries \PaperTitle\par}
+\vspace{0.8em}
+{\large \AuthorOne\textsuperscript{1} and \AuthorTwo\textsuperscript{2}\par}
+\vspace{0.4em}
+{\footnotesize
+\textsuperscript{1}\Affiliation; \href{mailto:\EmailOne}{\EmailOne}\\
+\textsuperscript{2}\Affiliation; \EmailTwo\par}
+\vspace{0.6em}
+\begin{adjustwidth}{1.2cm}{0.6cm}
+\noindent\textbf{摘要：}本報告以台股漲跌幅與近期大盤走向為主題，整理一套可重複檢視的市場資料分析架構。研究動機在於單看價格漲跌容易忽略觀察期間、比較基準與市場整體方向，因此本文先界定資料欄位與計算方式，再以考題提供的市場焦點表作為格式示例，說明如何由單日價格變化進一步形成有條件的描述。方法設計涵蓋資料蒐集、欄位檢核、報酬率比較、趨勢視覺化與限制揭露；程式部分提供可自行修改的 Python 示範範本。由於目前未提供正式資料來源、年份、完整交易日序列或實際程式輸出，表格僅為題目示例，不能據此宣稱市場趨勢或投資績效。本文依序說明背景、方法、實作流程、示例結果與研究限制，作為後續以可驗證資料進行分析的基礎。
+
+\vspace{0.35em}
+\noindent\textbf{關鍵字：}台灣股票；漲跌幅；市場趨勢；資料分析；投資研究
+\end{adjustwidth}
+
+\vspace{0.6em}\hrule\vspace{0.5em}
+\tableofcontents
+\vspace{0.5em}\hrule
+\clearpage
+
+\section{Introduction}
+\subsection{研究背景與動機}
+股票價格會隨市場供需、公司資訊、總體經濟與投資人預期變動。對初步觀察者而言，漲跌幅是容易理解的摘要指標；然而，若未說明資料日期、價格類型、比較基期及觀察範圍，單一百分比可能造成過度解讀。個股上漲不必然代表大盤同步走強，少數交易日也不足以代表中長期走勢。因此，投資分析除計算指標外，更需要明確交代資料如何取得、如何處理，以及推論可以涵蓋到什麼程度。
+
+本專題聚焦於「分析台股漲跌幅與近期大盤走向」，目前提供的資訊僅有研究主題與考題中的三筆行情格式示例，尚無實際研究期間、資料來源或完整市場指數序列。基於此限制，本報告的目的不是提出買賣建議，而是建構一個可以套用於正式資料的分析流程，並以示例說明報表設計與解讀規則。
+
+\subsection{研究目的與問題}
+本報告設定三項目的：第一，定義可比較的價格變動與報酬率欄位；第二，說明個股和市場指數需要如何並列觀察，避免以少數個股代替整體市場；第三，建立資料清理、摘要、圖表與解讀的可重現步驟。由此形成下列問題：在給定期間中，個股價格變動如何被一致地計算？個股漲跌與大盤方向是否同時一致？若資料期間短、欄位不足或來源未明，哪些結論必須保留？
+
+本報告的主要貢獻整理如下：
+\begin{enumerate}
+  \item 定義從原始行情欄位到漲跌幅摘要的檢核與計算流程。
+  \item 提出個股與大盤指數採相同期間比較的分析架構。
+  \item 明確區分題目示例、可觀察內容與需要實際資料才能驗證的結論。
+\end{enumerate}
+
+\subsection{研究範圍}
+分析範圍以台灣股票市場為主，標的可能包含個股與代表市場的加權指數。正式實作時應先指定日期區間、標的清單、價格欄位及資料頻率，並記錄資料下載時間。本版報告不擴大推論到特定年度或當前市場狀況，也不提供個別標的之投資建議。考題所列日期沒有年份，且未標示行情資料來源，因此只在結果章節作為排版示例。
+
+\section{Related Work}
+\subsection{報酬率與風險觀念}
+價格比較通常以期間報酬率而非絕對價格差異作為共同尺度。若收盤價由 $P_{t-1}$ 變為 $P_t$，簡單報酬率可寫成 $r_t=(P_t-P_{t-1})/P_{t-1}$。這個定義使不同價格水準的標的較容易比較，但仍需確認價格是否經除權息調整、是否採相同交易日，以及缺值如何處理。若研究期間包含多日，可觀察累積報酬、波動程度與最大回落等補充量；這些指標描述歷史資料，不代表未來表現。
+
+投資組合理論指出，風險與報酬應在組合脈絡下討論，而不是只以單一標的漲跌評斷投資品質（Markowitz, 1952）。資本市場效率的討論則提醒分析者，價格已反映何種資訊、何種程度，取決於研究假設與市場環境（Fama, 1970）。本文僅借用這些基本概念說明分析邊界，並未以本報告的示例資料檢驗市場效率或建立投資組合。
+
+\subsection{市場指數與個股比較}
+市場指數可以作為整體方向的參考基準，但指數成分、權重與個股產業特性會使兩者表現不同。實務上宜同時呈現個股報酬、指數報酬與相同期間的基準線；若兩者方向不同，應描述為個股與市場走勢不一致，而非直接推斷因果關係。Sharpe（1964）所提出的資產定價觀點也將系統性市場風險納入討論，支持在評估個股時保留市場比較脈絡；本研究沒有足夠樣本估計任何風險係數。
+
+\subsection{本研究定位}
+既有金融理論提供了報酬、風險與市場基準等觀察概念。本報告的定位是課程專題中的分析流程設計：將這些概念轉換為可執行的欄位規格與檢核步驟，並清楚區分示例、觀察與推論。由於尚未取得可追溯的歷史資料，本研究不進行統計顯著性檢定，也不宣稱發現特定市場規律。
+
+\section{System Design}
+\subsection{整體架構與分析流程}
+整體架構分為資料輸入、品質檢核、指標計算與結果呈現四個模組。流程先界定問題與期間，再取得並保存原始資料、檢核及整理欄位、計算變動指標，最後以表格和圖形呈現並撰寫限制。原始資料應保留下載日期、來源網址、欄位定義與版本，確保日後能重現結果。若資料來自不同網站或檔案，須先核對交易日、幣別、價格調整方式與缺漏處理規則，再合併資料。
+
+\begin{figure}[htbp]
+\centering
+\TKULogoPlaceholder
+\caption{淡江大學 TKU Logo（取代模板原 Figure 1）}
+\label{fig:logo1}
+\end{figure}
+
+Figure~\ref{fig:logo1} 為依作答要求保留的模板校徽位置。請將課程提供或已取得授權的淡江大學校徽存為\texttt{images/tku\_logo.jpg}；文件會自動載入該檔案。圖片本身不代表市場資料或研究結果，分析圖表應另依實際資料繪製。
+
+\subsection{資料欄位與檢核規則}
+每筆行情至少應包含日期、標的識別碼、開盤價、最高價、最低價、收盤價、成交量及資料來源。進入分析前應確認日期格式一致、價格為數值型別、標的代碼有效、重複紀錄已處理，並檢查零值、負值及不合理跳變。若有缺漏，不應自動以零取代；應記錄排除、補值或保留缺值的理由。除權息調整資料和未調整資料不能混用，否則期間報酬可能失真。
+
+\subsection{指標定義}
+若以相鄰交易日收盤價計算單日簡單報酬率，則 $r_t=(P_t-P_{t-1})/P_{t-1}$；以百分比呈現時乘以 $100\%$。期間累積報酬可由首末價格計算，或依各日報酬連乘；如包含現金股利，需採用含息資料或明確納入股利。近期大盤走向則可使用同期間市場指數報酬、移動平均或波動摘要輔助描述。指標的視窗長度須預先設定，並在報告中揭露，避免事後挑選最符合預期的期間。
+
+\section{Implementation}
+\subsection{工具與重現性}
+本報告以 LaTeX 撰寫並預計使用 XeLaTeX 編譯，以支援中英文混排；程式碼區塊採 listings 並由套件自動產生行號。市場資料的正式分析可使用 Python 進行欄位清理、計算與繪圖，但目前未提供實際程式、資料檔或套件版本，因此下列程式只是示範範本，使用前須依實際資料結構修改。正式研究應將原始資料與處理後資料分開保存，並記錄執行環境及程式版本。
+
+\subsection{漲跌幅計算示範}
+以下程式示範用相鄰收盤價計算變動率並處理無效基期。它不讀取任何真實市場資料，也不會產生本報告的實證結果；正式使用時需先以具來源紀錄的行情資料取代範例清單。Listing~\ref{lst:return-example}將計算拆成函式，方便在正式資料流程中測試與重用。
+
+\begin{lstlisting}[style=pythonstyle,caption={Python 漲跌幅計算範本（示範，非實際研究結果）},label={lst:return-example}]
+# Demonstration only; replace with sourced market data.
+def percent_change(previous, current):
+  """Return percentage change, or None for an invalid base."""
+  if previous is None or current is None:
+    return None
+  if previous == 0:
+    return None
+  return (current - previous) / previous * 100.0
+
+
+# Synthetic prices are not observed market data.
+prices = [100.0, 102.0, 99.0, 101.5]
+daily_returns = []
+
+for index in range(1, len(prices)):
+  previous = prices[index - 1]
+  current = prices[index]
+  daily_returns.append(percent_change(previous, current))
+
+print("Daily percentage changes:", daily_returns)
+\end{lstlisting}
+
+程式輸出只依人造範例數列計算，僅用於說明公式的程式化實現。正式匯入資料前，還需先處理日期格式、排序、欄位型別與來源追蹤。Listing~\ref{lst:data-check}示範基本欄位檢核，避免把無效價格送入後續報酬計算。
+
+\subsection{資料欄位檢核範本}
+下一段程式提供精簡的資料檢核示意：檢查日期、收盤價及重複日期，並回報可疑資料列。此範本沒有連接任何 API 或下載市場資料，使用前仍應依實際資料格式、交易所規則及研究期間調整。
+
+\begin{lstlisting}[style=pythonstyle,caption={行情欄位檢核範本（示範，非實際研究結果）},label={lst:data-check}]
+# Validate records before calculating returns.
+def validate_records(records):
+  required = {"date", "close"}
+  seen_dates = set()
+  issues = []
+
+  for row_number, record in enumerate(records, start=1):
+    missing = required.difference(record)
+    if missing:
+      issues.append((row_number, "missing fields"))
+      continue
+
+    date = record["date"]
+    close = record["close"]
+    if not date or date in seen_dates:
+      issues.append((row_number, "invalid or duplicate date"))
+    seen_dates.add(date)
+
+    if not isinstance(close, (int, float)) or close <= 0:
+      issues.append((row_number, "invalid close price"))
+
+  return issues
+
+
+# Replace this synthetic record with sourced data.
+sample = [{"date": "2026-01-02", "close": 100.0}]
+print("Validation issues:", validate_records(sample))
+\end{lstlisting}
+
+上述檢核只涵蓋必要欄位、日期重複與收盤價型別，並不等同完整資料品質保證。實際分析仍要記錄幣別、調整價格、缺漏處理規則及來源資訊；程式碼註解與字串採英文，以降低 listings 中非 ASCII 字元的排版風險。
+
+\begin{figure}[htbp]
+\centering
+\TKULogoPlaceholder
+\caption{淡江大學 TKU Logo（取代模板原 Figure 2）}
+\label{fig:logo2}
+\end{figure}
+
+Figure~\ref{fig:logo2} 為模板原 Figure 2 的替換位置；加入實際校徽後，請檢查圖片清晰度、比例與版面留白。
+
+\section{Results}
+\subsection{表格排版範例}
+表\ref{tab:market}依考題提供的日期及數字排版。題目日期未標年份，且未提供原始資料連結或擷取時間；表格因此只作為欄位呈現示例，並非經本研究查證的即時或歷史行情。漲跌幅數值照題目原文保留，不據此計算或宣稱市場走勢。
+
+\begin{table}[htbp]
+\centering
+\caption{市場焦點}
+\label{tab:market}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{時間} & \textbf{名稱} & \textbf{最新價} & \textbf{漲跌} & \textbf{漲跌\%} \\
+\midrule
+12/11 & 台積電 & 2,010.00 & $-100$ & $-4.74\%$ \\
+12/12 & 台積電 ADR & 330.97 & $+6.71$ & $+2.07\%$ \\
+12/12 & 輝達 & 127.530 & $+1.96$ & $+1.56\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{專題目前進度與解讀限制}
+目前已完成報告所需的分析流程規劃、欄位檢核規則、漲跌幅計算示範及 LaTeX 排版架構；但尚未取得正式行情資料、研究期間或資料來源，也沒有執行實際統計分析。因此，表\ref{tab:market}僅能呈現題目要求的欄位與數字，不能據此比較未標明幣別與交易市場的絕對價格，也不能推論台股大盤整體漲跌。台積電 ADR 與台灣上市股票的交易市場、計價貨幣及交易時段不同，若要比較報酬，需先對齊期間與計價基準。又因日期未含年份，不能將數據連結到某一特定市場事件或當前行情。
+
+在取得完整資料後，結果章節宜呈現研究期間、樣本數、資料來源、個股與指數的累積報酬、波動摘要及同期間圖表；並對照資料清理前後筆數。若研究問題涉及「近期」走向，應明確定義近期區間，而不是依觀察到的結果再調整起迄日期。本版不填入上述統計量，避免將未計算的內容表述成研究發現。
+
+\section{Discussion}
+\subsection{應用情境}
+本分析架構將漲跌幅計算與資料來源管理並列，避免只呈現數字而省略其形成方式。以個股和市場基準同步觀察，有助於區分個別標的變動與市場共同變動；但觀察到同步或背離，只能描述關聯，不能單憑相關方向解釋因果。若要進一步探討產業、政策或公司事件，需加入有日期的事件資料，並設計相應的比較方法。
+
+\subsection{限制}
+目前內容受到四項限制。第一，專題簡介僅指出分析台股漲跌幅與近期大盤走向，沒有提供實際研究期間、標的範圍與資料來源。第二，考題行情表缺少年份、來源和市場說明，只能當作排版示例。第三，Python 程式是說明公式的範本，未讀取真實資料、未執行統計分析，也沒有可引用的實驗輸出。第四，尚未提供實際的 TKU Logo 圖檔，因此文件暫以佔位框顯示。以上限制使本版不能支持投資決策、績效評估或對未來市場方向的判斷。
+
+\subsection{未來方向}
+後續可先取得有授權且可追溯的日資料，明確記錄來源、擷取日期、欄位定義與調整方式，再依研究問題固定樣本區間。資料品質檢核完成後，可加入加權指數及具代表性的個股，呈現同期間報酬與波動，並以圖表標出事件或區間。最後，應以不同期間作穩健性檢查，區分描述性結論與推論性結論，且在報告中揭露程式碼、套件版本及資料處理決策。
+
+\section{Conclusions}
+本報告針對台股漲跌幅與近期大盤走向，提出由資料蒐集、欄位檢核、報酬計算到結果呈現的分析架構，並說明個股比較需搭配同期間市場基準。考題提供的行情表與 Python 程式範本僅供格式及方法示意，尚不足以支持實證結論或投資建議。後續須補上可追溯資料、明確期間與實際執行結果，才能檢驗市場變化。研究解讀亦應揭露資料品質與方法限制，不將歷史變動直接視為未來預測。
+
+\vspace{0.6em}
+\begin{adjustwidth}{0.5cm}{0.5cm}
+\footnotesize
+\noindent\textbf{Author Contributions:} All authors participated in the design, implementation, and writing of this work.\\
+\noindent\textbf{Conflicts of Interest:} The authors declare no conflicts of interest.
+\end{adjustwidth}
+
+\begin{thebibliography}{9}
+\bibitem{markowitz1952}
+Markowitz, H. Portfolio Selection. \textit{The Journal of Finance} \textbf{1952}, \textit{7}, 77--91. https://doi.org/10.2307/2975974.
+
+\bibitem{fama1970}
+Fama, E.F. Efficient Capital Markets: A Review of Theory and Empirical Work. \textit{The Journal of Finance} \textbf{1970}, \textit{25}, 383--417. https://doi.org/10.2307/2325486.
+
+\bibitem{sharpe1964}
+Sharpe, W.F. Capital Asset Prices: A Theory of Market Equilibrium under Conditions of Risk. \textit{The Journal of Finance} \textbf{1964}, \textit{19}, 425--442. https://doi.org/10.1111/j.1540-6261.1964.tb02865.x.
+\end{thebibliography}
+
+\end{document}
