@@ -2,6 +2,8 @@
 
 本專案為「專業排版與設計」期末報告，使用 XeLaTeX 編譯 `main.tex`（於專案資料夾執行 `xelatex main.tex` 三次以建立目錄）；目前會自動載入專案根目錄的 `TKU-logo-3cm.png`，也可改放 `images/tku_logo.jpg`。
 
+目前已產生 `main.pdf`（A4、9 頁），並以 Git 建立 4 筆有實際檔案差異的本機 commit。GitHub 推送仍需先建立遠端 repository，再設定 remote URL。
+
 ## 編譯環境
 
 - Windows、MiKTeX 與 XeLaTeX
@@ -18,14 +20,31 @@
 
 已在 `.vscode/settings.json` 設定 LaTeX Workshop 使用 XeLaTeX，並在存檔時執行三次以更新目錄、頁碼和交叉參照。命令列也可在此資料夾執行 `xelatex main.tex` 三次。
 
-若編譯提示找不到 `xeCJK.sty`，請先透過 MiKTeX Console 的 Packages 頁面安裝 `xeCJK`，再重試。這台環境曾遇到 MiKTeX 套件下載 SSL 錯誤；套件安裝成功前無法產生 PDF。
+若編譯提示找不到 `xeCJK.sty`，請先透過 MiKTeX Console 的 Packages 頁面安裝 `xeCJK`，再重試。本專案使用 MiKTeX `xecjk` 套件安裝成功後，已完成三次編譯。
 
 ## 建議的有效 commit
 
-在專案資料夾執行 `git init` 後，可分別提交專案骨架、論文內容和編譯設定，避免空白或重複 commit：
+本機已建立以下四筆有內容差異的提交：
 
-1. `git add .gitignore README.md images/README.md`；提交訊息 `feat: 建立期末報告專案骨架`
-2. `git add main.tex`；提交訊息 `feat: 完成投資分析論文與排版`
-3. `git add .vscode/settings.json`；提交訊息 `build: 設定 LaTeX Workshop 使用 XeLaTeX`
+1. `chore: 建立期末報告專案與加入校徽`
+2. `feat: 完成投資分析論文與 MDPI 排版`
+3. `build: 設定 LaTeX Workshop 使用 XeLaTeX`
+4. `build: 加入九頁 XeLaTeX PDF 成品`
 
-完成實際校徽、PDF 或研究資料後，應再將相應檔案與修訂獨立提交；不要為湊數建立沒有內容差異的 commit。
+## GitHub 推送與 ZIP 打包
+
+先在 GitHub 建立空白 repository，將下面的 URL 替換為自己的 repository URL，再於本資料夾執行：
+
+```powershell
+git remote add origin https://github.com/<username>/<repository>.git
+git branch -M main
+git push -u origin main
+```
+
+重建學號 ZIP（包含主檔、PDF、校徽、設定和 images 資料夾；不含 `.git` 與 LaTeX 暫存檔）：
+
+```powershell
+Compress-Archive -Path .gitignore,README.md,main.tex,main.pdf,TKU-logo-3cm.png,images,.vscode -DestinationPath ..\413631440.zip -Force
+```
+
+此工作目錄尚未設定 GitHub remote，因此遠端 repository 建立並提供 URL 後才能推送。
